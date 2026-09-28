@@ -19,20 +19,18 @@ typedef enum {
 
 int main(void) {
   double x, y, z;
-  char *msg = NULL;
+  char *msg = "";
 
   error_code error = SUCCESS;
 
   printf("Введите числа x, y, z: ");
   if (scanf("%lf %lf %lf", &x, &y, &z) != 3) {
     error = ERROR_NOT_ENOUGH_ARGS;
-    msg = "";
   }
 
   if (error == SUCCESS &&
       (isfinite(x) == 0 || isfinite(y) == 0 || isfinite(z) == 0)) {
     error = ERROR_INVALID_NUMBER;
-    msg = "";
   }
 
   if (error == SUCCESS &&
@@ -42,7 +40,6 @@ int main(void) {
        x + y + z < 0.0 ||
        fabs(cos(sqrt(x + y + z))) < EPS)) {
     error = ERROR_ODZ;
-    msg = "";
   }
 
   double e_cos_sqrt;
