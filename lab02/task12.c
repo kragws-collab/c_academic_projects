@@ -8,4 +8,5 @@ int main (void) {
         max_value = inp_value > max_value ? inp_value:max_value; // определяем максимальное значение
     } while(inp_value != 0);
     return 0;
+    printf("changes changes cheanges")
 }
