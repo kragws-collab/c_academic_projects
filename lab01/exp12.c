@@ -19,7 +19,6 @@ typedef enum {
 
 int main(void) {
   double x, y, z;
-
   error_code error = SUCCESS;
 
   printf("Введите числа x, y, z: ");
