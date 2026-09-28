@@ -19,7 +19,6 @@ typedef enum {
 
 int main(void) {
   double x, y, z;
-  char *msg = "";
 
   error_code error = SUCCESS;
 
@@ -27,7 +26,7 @@ int main(void) {
   if (scanf("%lf %lf %lf", &x, &y, &z) != 3) {
     error = ERROR_NOT_ENOUGH_ARGS;
   }
-
+  char *msg = "";
   if (error == SUCCESS &&
       (isfinite(x) == 0 || isfinite(y) == 0 || isfinite(z) == 0)) {
     error = ERROR_INVALID_NUMBER;
