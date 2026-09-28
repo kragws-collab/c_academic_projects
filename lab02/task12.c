@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+//здесь внесены изменения!
 int main (void) {
     int inp_value;
     int max_value = 0;
