@@ -2,7 +2,6 @@
 #include <stdio.h>
 
 #define EPS 1e-9
-//здесь присутсвтует изменение
 #define ERR_ODZ "Нарушение ОДЗ!"
 #define ERR_NOT_ENOUGH_ARGS "Недостаточно числовых аргументов!"
 #define ERR_INVALID_NUMBER "Введено некорректное число!"
