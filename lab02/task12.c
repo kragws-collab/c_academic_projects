@@ -5,11 +5,7 @@ int main (void) {
     int max_value = 0;
     do {
         scanf("%d", &inp_value); // вводим значение с клавиатуры
-        max_value = inp_value > max_value ? inp_value:max_value; // определяем максимальное значение
+        max_value = inp_value > max_value ? inp_value:max_value // определяем максимальное значение        
     } while(inp_value != 0);
-    return 0;
-    printf("changes changes cheanges")
-    PRINTF WITHOUT MESSAGE
-    PENIS PENIS PENIS
-    PEEEENIS!!!!!!!!!!!!!!!!!!!!!!!!!
+    return 0;   
 }
