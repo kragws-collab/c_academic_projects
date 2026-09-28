@@ -9,4 +9,7 @@ int main (void) {
     } while(inp_value != 0);
     return 0;
     printf("changes changes cheanges")
+    PRINTF WITHOUT MESSAGE
+    PENIS PENIS PENIS
+    PEEEENIS!!!!!!!!!!!!!!!!!!!!!!!!!
 }
