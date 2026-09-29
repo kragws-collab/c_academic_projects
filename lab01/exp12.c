@@ -1,8 +1,6 @@
 #include <math.h>
 #include <stdio.h>
 
-// Внес изменения с ПК!!! ======))))))
-// А сейчас с ноута!!!!_____)))))
 #define EPS 1e-9
 #define ERR_ODZ "Нарушение ОДЗ!"
 #define ERR_NOT_ENOUGH_ARGS "Недостаточно числовых аргументов!"
