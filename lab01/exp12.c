@@ -17,11 +17,12 @@ typedef enum {
   ERROR_INVALID_EXPRESSION
 } error_code;
 
-int main(void) {
+error_code main(void) {
   double x, y, z;
   error_code error = SUCCESS;
 
   printf("Введите числа x, y, z: ");
+  fflush(stdout);
   if (scanf("%lf %lf %lf", &x, &y, &z) != 3) {
     error = ERROR_NOT_ENOUGH_ARGS;
   }
@@ -141,7 +142,6 @@ int main(void) {
   switch (error) {
     case ERROR_NOT_ENOUGH_ARGS:
       errmsg = ERR_NOT_ENOUGH_ARGS;
-      printf("\n");
       break;
     case ERROR_ODZ:
       errmsg = ERR_ODZ;
@@ -163,5 +163,5 @@ int main(void) {
     printf("%lf\n", res);
   }
 
-return (int)error;
+return error;
 }
