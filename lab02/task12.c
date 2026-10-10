@@ -1,11 +1,17 @@
 #include <stdio.h>
-//здесь внесены изменения!
+
 int main (void) {
-    int inp_value;
-    int max_value = 0;
-    do {
-        scanf("%d", &inp_value); // вводим значение с клавиатуры
-        max_value = inp_value > max_value ? inp_value:max_value // определяем максимальное значение        
-    } while(inp_value != 0);
-    return 0;   
+    int inp_number = 0; // инициализируем переменную, чтобы в ней не хранился мусор
+    int mult = 1; // объявляем переменную для хранения результата произведения
+    scanf("%d", &inp_number); // кладем в переменную inp_number значение, введенное с клавиатуры
+    while (inp_number > 0) {
+        if (inp_number % 10 == 0) { // если цифра числа 0, ничего не делаем и пропускаем эту цифру
+            inp_number /= 10;
+        } else {
+            mult *= inp_number % 10; // если цифра не нулевая, умножаем mult на эту цифру 
+            inp_number /= 10;
+        }
+    }
+    printf("%d\n", mult); // выводим результат 
+    return 0; // корректно завершаем программу 
 }
