@@ -14,9 +14,7 @@ error_code main(void) {
     long long inp_number; // создаем переменную
     int mult = 1;       // объявляем переменную для хранения результата произведения
     error_code error = SUCCESS;
-    printf("Введите число: ");
-    fflush(stdout);
-
+   
     if (scanf("%lld", &inp_number) != 1) // если число не было введено
         error = ERROR_NOT_ENOUGH_ARGS;
 
@@ -46,7 +44,7 @@ error_code main(void) {
         case SUCCESS:
             break;
     }
-    if (error != SUCCESS) { // если ошибкf, выводим сообщение о ней в отдельный поток
+    if (error != SUCCESS) { // если ошибка, выводим сообщение о ней в отдельный поток
         fprintf(stderr, "%s\n", errmsg);
     } else printf("%d\n", mult); // или же выводим результат
 
