@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 
-set PROJ=~/C_Projects_WSL/c_academic_projects/lab02
+set PROJ=~/C_Projects/c_academic_projects/lab02
 
 :: 1. Компилируем код на Си
 wsl --cd %PROJ% gcc task12.c -o app 
