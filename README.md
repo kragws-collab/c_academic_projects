@@ -1,2 +1,2 @@
 # C_projetcs
-there are academic c_projects
+This repository includes academic C projects
