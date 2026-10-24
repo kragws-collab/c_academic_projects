@@ -12,11 +12,10 @@ typedef enum {
         ERROR_INVALID_ARRAY_SIZE = 4,
 } error_code;
 
-int main(void) {
+error_code main(void) {
     int n = 0;
     int array[10000];
     int error = SUCCESS;
-    printf("Введите положительное число (длину массива): ");
 
     if (scanf("%d", &n) != 1) error = ERROR_NOT_ENOUGH_ARGS;
     
