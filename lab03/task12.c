@@ -30,8 +30,8 @@ int main(void) {
         } 
     }
     int *arr_pointer = array;
-    int sum_right = 0;
-    int sum_left = 0;
+    long long sum_right = 0;
+    long long sum_left = 0;
     size_t res = 0;
     size_t breakpoint = 0;
 
