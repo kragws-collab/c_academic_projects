@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+// квадрат рисунок наполовину
 int main(void) {
     int number;
     scanf("%d", &number);
