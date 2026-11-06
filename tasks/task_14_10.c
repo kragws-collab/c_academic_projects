@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+// квадрат шахматный порядок
 int main(void) {
     int number = 0;
     scanf("%d", &number);
