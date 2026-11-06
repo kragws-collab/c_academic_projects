@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+//замена цифра A на цифру B
 int main(void) {
     int number;
     printf("Введите число: ");
@@ -9,7 +9,7 @@ int main(void) {
     printf("Введите числа A и B: ");
     scanf("%d %d", &a, &b);
     
-    int result = 0;//
+    int result = 0;
     int multiplier = 1;
     int temp = number;  // Сохраняем оригинальное число!
     
