@@ -2,13 +2,52 @@
 #include <string.h>
 #include <stdlib.h>
 //определение длины массива после добавления чисел из строки - Вариант 12
-size_t string_transformation (char *inp_str, int *arr) {
-    size_t str_len = strlen(inp_str);
+size_t str_length (const char * string) { // определение длины строки
+    size_t len = 0;
+    for (size_t i = 0; string[i] != '\0'; i++) {
+        len++;
+    }
+    return len;
+}
+long my_strtol(const char *str, char **endptr) { // превращение строкового числа в int (аналог strtol())
+    const char *p = str;
+    long result = 0;
+    int sign = 1;
+
+    while (*p == ' ') { // пропускаем пробелы в начале
+        p++;
+    }
+
+    if (*p == '-') { // знак числа
+        sign = -1;
+        p++;
+    } else if (*p == '+') {
+        p++;
+    }
+
+    const char *digits_start = p;
+    while (*p >= '0' && *p <= '9') {
+        result = result * 10 + (*p - '0'); // дописываем цифру справа
+        p++;
+    }
+
+    if (p == digits_start) { // цифр нет
+        p = str;
+    }
+
+    if (endptr != NULL) {
+        *endptr = (char *)p;
+    }
+    return sign * result;
+}
+
+size_t string_transformation (char *inp_str, int *arr) { // полноценное преобразование
+    size_t str_len = str_length(inp_str);
     int index = 0; // индекс для назначения символа(цифры) в изначально пустую строку
     int arr_index = 0; // индекс для последовательного назначения числа в результирующий массив 
     char empty_str[100] = ""; // по сути подстрока в виде числа
-    char *endptr; // указатель на символ на котором остановился strtol
-    long num_in_array = 0; // преобразованное число с помощью strtol
+    char *endptr; // указатель на символ на котором остановился string_to_int()
+    long num_in_array = 0; // преобразованное число с помощью string_to_int()
     size_t res = 0; // результат
     
     for (size_t i = 0; i < str_len; i++) {
@@ -17,7 +56,7 @@ size_t string_transformation (char *inp_str, int *arr) {
             index += 1;
         } else if (inp_str[i] == ',') {
             empty_str[index] = '\0';
-            num_in_array = strtol(empty_str, &endptr, 10);
+            num_in_array = my_strtol(empty_str, &endptr); // переписать функцию
             if (endptr != empty_str && (*endptr == '\0' || *endptr == ' ')) {
                 arr[arr_index] = num_in_array; 
                 arr_index += 1;
@@ -28,7 +67,7 @@ size_t string_transformation (char *inp_str, int *arr) {
     }
     empty_str[index] = '\0';
     if (index != 0) {
-        num_in_array = strtol(empty_str, &endptr, 10);
+        num_in_array = my_strtol(empty_str, &endptr); // здесь тоже переписать функцию
         if (endptr != empty_str && (*endptr == '\0' || *endptr == ' ')) {
             arr[arr_index] = num_in_array;
             arr_index += 1;
