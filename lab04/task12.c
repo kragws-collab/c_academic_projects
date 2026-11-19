@@ -63,8 +63,8 @@ size_t string_transformation (char *inp_str, int *arr) { // полноценно
     int index = 0; // индекс для назначения символа(цифры) в изначально пустую строку
     int arr_index = 0; // индекс для последовательного назначения числа в результирующий массив 
     char empty_str[100] = ""; // по сути подстрока в виде числа
-    char *endptr; // указатель на символ на котором остановился string_to_int()
-    long num_in_array = 0; // преобразованное число с помощью string_to_int()
+    char *endptr; // указатель на символ на котором остановился my_strtol()
+    long num_in_array = 0; // преобразованное число с помощью my_strtol()
     size_t res = 0; // результат
     
     for (size_t i = 0; i < str_len; i++) {
@@ -73,7 +73,7 @@ size_t string_transformation (char *inp_str, int *arr) { // полноценно
             index += 1;
         } else if (inp_str[i] == ',') {
             empty_str[index] = '\0';
-            num_in_array = my_strtol(empty_str, &endptr); // переписать функцию
+            num_in_array = my_strtol(empty_str, &endptr);
             if (endptr != empty_str && (*endptr == '\0' || *endptr == ' ')) {
                 arr[arr_index] = num_in_array; 
                 arr_index += 1;
@@ -84,7 +84,7 @@ size_t string_transformation (char *inp_str, int *arr) { // полноценно
     }
     empty_str[index] = '\0';
     if (index != 0) {
-        num_in_array = my_strtol(empty_str, &endptr); // здесь тоже переписать функцию
+        num_in_array = my_strtol(empty_str, &endptr); 
         if (endptr != empty_str && (*endptr == '\0' || *endptr == ' ')) {
             arr[arr_index] = num_in_array;
             arr_index += 1;
