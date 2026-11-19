@@ -41,6 +41,23 @@ long my_strtol(const char *str, char **endptr) { // превращение ст�
     return sign * result;
 }
 
+size_t my_strcspn(const char *str, const char *reject) {
+    size_t i = 0;
+    int found = 0; // флаг: нашли запрещённый символ или нет
+
+    while (str[i] != '\0' && !found) {
+        for (size_t j = 0; reject[j] != '\0' && !found; j++) {
+            if (str[i] == reject[j]) {
+                found = 1;
+            }
+        }
+        if (!found) {
+            i++;
+        }
+    }
+    return i;
+}
+
 size_t string_transformation (char *inp_str, int *arr) { // полноценное преобразование
     size_t str_len = str_length(inp_str);
     int index = 0; // индекс для назначения символа(цифры) в изначально пустую строку
@@ -82,7 +99,7 @@ int main (void) {
     int array[100];
 
     fgets(buffer, sizeof(buffer), stdin);
-    buffer[strcspn(buffer, "\n")] = '\0';
+    buffer[my_strcspn(buffer, "\n")] = '\0';
     size_t result = string_transformation(buffer, array);
     if (result == 0) {
         puts("В строке не содержится чисел или они записаны не через запятую!");
