@@ -30,7 +30,7 @@ void init_matrix(matrix_t *matrix, size_t n, size_t m) {
     matrix -> data = malloc(sizeof(int64_t*) *n);
     matrix -> row = n;
     matrix -> col = m;
-    *matrix -> data = malloc(sizeof(int64_t*) * n * m);
+    *matrix -> data = malloc(sizeof(int64_t) * n * m);
 
     for (size_t i = 0; i < n; i++) {
         matrix -> data[i] = &(matrix -> data[0][i*m]);        
