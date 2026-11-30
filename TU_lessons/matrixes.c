@@ -9,16 +9,16 @@ typedef struct {
 } matrix_t;
 
 void input_matrix(matrix_t *matrix) {
-    for (size_t i = 0; i < (size_t)matrix -> row; i++) {
-        for (size_t j = 0; j < (size_t)matrix -> col; j++) {
+    for (size_t i = 0; i < matrix -> row; i++) {
+        for (size_t j = 0; j < matrix -> col; j++) {
             scanf("%li", &matrix->data[i][j]);
         }
     }
 }
 
 void output_matrix(matrix_t *matrix) {
-    for (size_t i = 0; i < (size_t)matrix->row; i++) {
-        for (size_t j = 0; j < (size_t)matrix->col; j++) {
+    for (size_t i = 0; i < matrix->row; i++) {
+        for (size_t j = 0; j < matrix->col; j++) {
             printf("%li ", matrix->data[i][j]);
         }
         putchar('\n');
