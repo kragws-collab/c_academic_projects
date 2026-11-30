@@ -49,6 +49,7 @@ error_code main(void) {
             sum_left += *(arr_pointer + k);
         } 
 }
+
 const char *errmsg = NULL; 
     switch (error) {  
         case ERROR_NOT_ENOUGH_ARGS:
