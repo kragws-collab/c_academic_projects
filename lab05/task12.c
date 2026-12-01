@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#define ERR_LIMIT_OVERFLOW "Порог T переполнен снизу или сверху!"
 #define ERR_MATRIX_SIZE_INVALID_VALUE "Введено некорректное значение кол-ва строк или столбцов матрицы!"
 #define ERR_MALLOC_NULL_VALUE "Ошибка выделения памяти!"
 
@@ -13,9 +12,8 @@ typedef struct {
 
 typedef enum {
     SUCCESS = 0,
-    ERROR_LIMIT_OVERFLOW = 1,
-    ERROR_MATRIX_SIZE_INVALID_VALUE = 2,
-    ERROR_MALLOC_NULL_VALUE = 3,
+    ERROR_MATRIX_SIZE_INVALID_VALUE = 1,
+    ERROR_MALLOC_NULL_VALUE = 2,
 } error_code;
 
 error_code error = SUCCESS;
@@ -120,9 +118,6 @@ error_code main(void) {
 
     const char *errmsg = NULL; 
     switch (error) {
-        case ERROR_LIMIT_OVERFLOW:
-            errmsg = ERR_LIMIT_OVERFLOW;
-            break; 
         case ERROR_MATRIX_SIZE_INVALID_VALUE:
             errmsg = ERR_MATRIX_SIZE_INVALID_VALUE;
             break;
