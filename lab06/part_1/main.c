@@ -5,7 +5,7 @@ int main(void) {
     Vector a;
     error_code error = SUCCESS;
     if(scanf("%lf %lf %lf", &a.x, &a.y, &a.z) != 3) {
-        puts("\nОшибка ввода координат");
+        perror("\nОшибка ввода координат");
         error = ERROR_NOT_ENOUGH_ARGS;
     };
     if (error == SUCCESS) {
