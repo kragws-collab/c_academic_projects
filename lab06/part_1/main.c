@@ -2,6 +2,7 @@
 #include "vectors.h"
 
 int main(void) {
+    // УДАЛЕНИЕ ВЕКТОРОВ, ОРТОГОНАЛЬНЫХ ДАННОМУ
     Vector a;
     error_code error = SUCCESS;
     if(scanf("%lf %lf %lf", &a.x, &a.y, &a.z) != 3) {
