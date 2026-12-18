@@ -3,7 +3,7 @@
 #include <inttypes.h>
 
 error_code create_bin_file(const char *filename) {
-    error_code error = SUCCESS;
+    error_code error = SUCCESS;         
     int64_t num;
     FILE *out = fopen(filename, "wb");
     if (out == NULL) {
