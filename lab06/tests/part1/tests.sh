@@ -1,6 +1,6 @@
 #!/bin/bash
 # 1. Компилируем код на Си
-gcc /home/nikita/C_Projects_WSL/c_academic_projects/lab06/part_1/main.c /home/nikita/C_Projects_WSL/c_academic_projects/lab06/part_1/vectors.c -o app -lm
+gcc /home/mldeveloper/C_Projects/c_academic_projects/lab06/part_1/main.c /home/mldeveloper/C_Projects/c_academic_projects/lab06/part_1/vectors.c -o app -lm
 
 echo "=== ТЕСТ 1 ==="
 cp ../../part_1/vectors.txt .
