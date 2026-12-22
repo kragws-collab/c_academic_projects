@@ -5,20 +5,19 @@ int main(void) {
 
     printf("Введите натуральное число N: ");
     if (scanf("%d", &n) == 1 && n > 0) {
-        int bits[32] = {0}; 
-        int len = 0;
-        int temp = n;
+        int sum = 0;
 
-        while (temp > 0) {
-            bits[len] = temp % 2;
-            len++;
-            temp /= 2;
+        for (int d = 1; d <= n / 2; d++) {
+            if (n % d == 0) {
+                sum += d;
+            }
         }
-        printf("Двоичное представление числа %d: ", n);
-        for (int i = len - 1; i >= 0; i--) {
-            printf("%d", bits[i]);
+
+        if (sum == n) {
+            printf("Число %d является совершенным.\n", n);
+        } else {
+            printf("Число %d не является совершенным.\n", n);
         }
-        printf("\n");
     }
 
     return 0;
